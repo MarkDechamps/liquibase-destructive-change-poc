@@ -20,7 +20,8 @@
         </createTable>
     </changeSet>
 
-    <!-- Uncomment to demo the linter blocking a destructive change: -->
+    <!-- Uncomment to demo the linter blocking a destructive change:
     <include file="db/changelog/db.changelog-v2-DEMO-destructive.xml"/>
+    -->
 
 </databaseChangeLog>

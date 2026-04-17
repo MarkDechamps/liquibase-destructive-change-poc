@@ -1,0 +1,10 @@
+# Maven
+target/
+dependency-reduced-pom.xml
+
+# SQLite database (generated at runtime)
+*.db
+
+# IntelliJ IDEA
+.idea/
+*.iml
