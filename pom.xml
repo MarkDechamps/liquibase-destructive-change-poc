@@ -74,6 +74,19 @@
                         <artifactId>liquibase-parser-extension</artifactId>
                         <version>${liquibase.linter.version}</version>
                     </dependency>
+                    <!-- Override transitive jackson-core pulled in by liquibase-parser-extension.
+                         dependencyManagement does NOT apply to plugin classpaths, so we pin
+                         explicitly here. Fixes GHSA-72hv-8253-57qq and WS-2026-0003. -->
+                    <dependency>
+                        <groupId>com.fasterxml.jackson.core</groupId>
+                        <artifactId>jackson-core</artifactId>
+                        <version>${jackson.version}</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>com.fasterxml.jackson.core</groupId>
+                        <artifactId>jackson-databind</artifactId>
+                        <version>${jackson.version}</version>
+                    </dependency>
                 </dependencies>
             </plugin>
 
