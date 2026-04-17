@@ -16,18 +16,25 @@
         <sqlite.jdbc.version>3.45.3.0</sqlite.jdbc.version>
         <liquibase.linter.version>0.15.1</liquibase.linter.version>
         <jackson.version>2.21.2</jackson.version>
+        <commons.lang3.version>3.18.0</commons.lang3.version>
     </properties>
 
-    <!-- Force jackson-core 2.21.2 across all transitive deps to fix:
-         GHSA-72hv-8253-57qq and WS-2026-0003 (DoS via async JSON parser) -->
+    <!-- Force patched versions of transitive deps across the project classpath -->
     <dependencyManagement>
         <dependencies>
+            <!-- Fixes GHSA-72hv-8253-57qq and WS-2026-0003 (DoS via async JSON parser) -->
             <dependency>
                 <groupId>com.fasterxml.jackson</groupId>
                 <artifactId>jackson-bom</artifactId>
                 <version>${jackson.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <!-- Fixes CVE commons-lang3 Uncontrolled Recursion (StackOverflowError in ClassUtils.getClass) -->
+            <dependency>
+                <groupId>org.apache.commons</groupId>
+                <artifactId>commons-lang3</artifactId>
+                <version>${commons.lang3.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
@@ -86,6 +93,12 @@
                         <groupId>com.fasterxml.jackson.core</groupId>
                         <artifactId>jackson-databind</artifactId>
                         <version>${jackson.version}</version>
+                    </dependency>
+                    <!-- Fixes commons-lang3 Uncontrolled Recursion (StackOverflowError in ClassUtils.getClass) -->
+                    <dependency>
+                        <groupId>org.apache.commons</groupId>
+                        <artifactId>commons-lang3</artifactId>
+                        <version>${commons.lang3.version}</version>
                     </dependency>
                 </dependencies>
             </plugin>
