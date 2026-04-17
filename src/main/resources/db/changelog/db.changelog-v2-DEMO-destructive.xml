@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd">
+
+    <!--
+        DEMO: This changeset simulates what happens when a developer tries to
+        drop a column that old pods may still be using during a K8s rolling update.
+        The linter should BLOCK this before it ever reaches the database.
+    -->
+    <changeSet id="2" author="demo">
+        <dropColumn tableName="Person" columnName="age"/>
+    </changeSet>
+
+</databaseChangeLog>

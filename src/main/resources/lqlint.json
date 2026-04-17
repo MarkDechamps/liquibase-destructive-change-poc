@@ -1,0 +1,15 @@
+{
+  "fail-fast": true,
+  "rules": {
+    "illegal-change-types": {
+      "values": [
+        "dropColumn",
+        "dropTable",
+        "renameColumn",
+        "renameTable",
+        "modifyDataType"
+      ],
+      "errorMessage": "Destructive change '%s' is not allowed - unsafe for K8s rolling updates. Old pods may still be reading this schema. Use the expand-contract pattern instead."
+    }
+  }
+}

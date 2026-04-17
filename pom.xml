@@ -14,6 +14,7 @@
         <maven.compiler.target>17</maven.compiler.target>
         <liquibase.version>4.27.0</liquibase.version>
         <sqlite.jdbc.version>3.45.3.0</sqlite.jdbc.version>
+        <liquibase.linter.version>0.15.1</liquibase.linter.version>
     </properties>
 
     <dependencies>
@@ -36,15 +37,21 @@
                 <artifactId>liquibase-maven-plugin</artifactId>
                 <version>${liquibase.version}</version>
                 <configuration>
-                    <changeLogFile>src/main/resources/db/changelog/db.changelog-master.xml</changeLogFile>
+                    <changeLogFile>db/changelog/db.changelog-master.xml</changeLogFile>
                     <url>jdbc:sqlite:liquibase_demo.db</url>
                     <driver>org.sqlite.JDBC</driver>
+                    <searchPath>${project.basedir}/src/main/resources</searchPath>
                 </configuration>
                 <dependencies>
                     <dependency>
                         <groupId>org.xerial</groupId>
                         <artifactId>sqlite-jdbc</artifactId>
                         <version>${sqlite.jdbc.version}</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>io.github.liquibase-linter</groupId>
+                        <artifactId>liquibase-parser-extension</artifactId>
+                        <version>${liquibase.linter.version}</version>
                     </dependency>
                 </dependencies>
             </plugin>
