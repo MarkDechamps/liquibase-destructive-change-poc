@@ -15,7 +15,22 @@
         <liquibase.version>4.27.0</liquibase.version>
         <sqlite.jdbc.version>3.45.3.0</sqlite.jdbc.version>
         <liquibase.linter.version>0.15.1</liquibase.linter.version>
+        <jackson.version>2.21.2</jackson.version>
     </properties>
+
+    <!-- Force jackson-core 2.21.2 across all transitive deps to fix:
+         GHSA-72hv-8253-57qq and WS-2026-0003 (DoS via async JSON parser) -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.fasterxml.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
+                <version>${jackson.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
     <dependencies>
         <dependency>
