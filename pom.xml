@@ -17,6 +17,7 @@
         <liquibase.linter.version>0.15.1</liquibase.linter.version>
         <jackson.version>2.21.2</jackson.version>
         <commons.lang3.version>3.18.0</commons.lang3.version>
+        <spring.version>6.2.11</spring.version>
     </properties>
 
     <!-- Force patched versions of transitive deps across the project classpath -->
@@ -30,11 +31,29 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-            <!-- Fixes CVE commons-lang3 Uncontrolled Recursion (StackOverflowError in ClassUtils.getClass) -->
+            <!-- Fixes commons-lang3 Uncontrolled Recursion (StackOverflowError in ClassUtils.getClass) -->
             <dependency>
                 <groupId>org.apache.commons</groupId>
                 <artifactId>commons-lang3</artifactId>
                 <version>${commons.lang3.version}</version>
+            </dependency>
+            <!-- Fixes CVE-2025-41249: annotation detection on parameterized type hierarchies.
+                 5.3.x fix is commercial-only; upgrading to 6.2.11 (OSS).
+                 Note: not exploitable here — no Spring Security / @EnableMethodSecurity in use. -->
+            <dependency>
+                <groupId>org.springframework</groupId>
+                <artifactId>spring-expression</artifactId>
+                <version>${spring.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework</groupId>
+                <artifactId>spring-core</artifactId>
+                <version>${spring.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework</groupId>
+                <artifactId>spring-jcl</artifactId>
+                <version>${spring.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
@@ -99,6 +118,17 @@
                         <groupId>org.apache.commons</groupId>
                         <artifactId>commons-lang3</artifactId>
                         <version>${commons.lang3.version}</version>
+                    </dependency>
+                    <!-- Fixes CVE-2025-41249 in spring-framework (5.3.x OSS fix unavailable; upgrading to 6.2.11) -->
+                    <dependency>
+                        <groupId>org.springframework</groupId>
+                        <artifactId>spring-expression</artifactId>
+                        <version>${spring.version}</version>
+                    </dependency>
+                    <dependency>
+                        <groupId>org.springframework</groupId>
+                        <artifactId>spring-core</artifactId>
+                        <version>${spring.version}</version>
                     </dependency>
                 </dependencies>
             </plugin>
